@@ -53,10 +53,12 @@ class BookingController extends Controller
             return response()->json(['message' => 'Бронь не найдена'], 404);
         }
 
-        // Отмена идемпотентна: уже отменённая бронь просто возвращает 204
-        if ($booking->canceled_at === null) {
-            $booking->update(['canceled_at' => now()]);
+        // Повторная отмена: 404, чтобы клиент показал ошибку
+        if ($booking->canceled_at !== null) {
+            return response()->json(['message' => 'Бронь уже отменена'], 404);
         }
+
+        $booking->update(['canceled_at' => now()]);
 
         return response()->noContent();
     }
