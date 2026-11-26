@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\SlotController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::get('/slots', [SlotController::class, 'index']);
+Route::post('/bookings', [BookingController::class, 'store']);
+Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
