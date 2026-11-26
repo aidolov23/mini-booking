@@ -36,7 +36,6 @@ frontend/  Vue 3 SPA: компоненты расписания и форма б
 composer install
 cp .env.example .env          # cmd: copy .env.example .env
 php artisan key:generate
-type nul > database\database.sqlite   # cmd; Git Bash: touch database/database.sqlite
 php artisan migrate
 php artisan db:seed           # создаёт расписание на 7 дней, 63 слота
 php artisan serve             # http://localhost:8000
