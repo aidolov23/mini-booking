@@ -45,7 +45,7 @@ class BookingController extends Controller
         return response()->json(['id' => $booking->id], 201);
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(int $id)
     {
         $booking = Booking::find($id);
 
